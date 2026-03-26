@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tratamentos | Dra. Mariana Alves</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ===== TRATAMENTOS PAGE ===== */
+    #trat-grid { background: var(--white); }
+
+    .trat-full-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      margin-top: 56px;
+    }
+
+    .trat-full-card {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 56px;
+      align-items: center;
+      padding: 48px;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      transition: var(--transition);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .trat-full-card:hover { box-shadow: var(--shadow-mid); border-color: var(--sage-light); }
+
+    .trat-full-card:nth-child(even) { grid-template-columns: 1.5fr 1fr; }
+    .trat-full-card:nth-child(even) .trat-full-visual { order: 2; }
+    .trat-full-card:nth-child(even) .trat-full-text { order: 1; }
+
+    .trat-accent {
+      position: absolute;
+      top: -20px; right: -20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 8rem;
+      font-weight: 600;
+      color: rgba(139,175,155,0.08);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .trat-full-visual {
+      height: 300px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--aqua-light), var(--sage-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      color: var(--sage-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trat-full-visual::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(to top, rgba(92,133,114,0.12), transparent);
+    }
+
+    .trat-full-badge {
+      position: absolute;
+      bottom: 16px; right: 16px;
+      background: var(--navy);
+      color: white;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border-radius: 20px;
+      z-index: 1;
+    }
+
+    .trat-full-text { display: flex; flex-direction: column; gap: 16px; }
+
+    .trat-full-cat {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage-dark);
+    }
+
+    .trat-full-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .trat-full-desc {
+      font-size: 0.93rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    .trat-benefits {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 4px 0;
+    }
+
+    .trat-benefits li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: var(--text-mid);
+    }
+
+    .trat-benefits li::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    /* ===== CTA TRATAMENTOS ===== */
+    #cta-trat {
+      background: var(--navy);
+      padding: 100px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #cta-trat::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -5%;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: rgba(139,175,155,0.07);
+    }
+
+    #cta-trat .section-tag { justify-content: center; color: var(--aqua); }
+    #cta-trat .section-tag::before { background: var(--aqua); }
+    #cta-trat .section-title { color: white; text-align: center; max-width: 580px; margin: 0 auto 14px; position: relative; z-index: 1; }
+
+    .cta-trat-desc {
+      font-size: 0.97rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 440px;
+      margin: 0 auto 36px;
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-trat-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .trat-full-card,
+      .trat-full-card:nth-child(even) {
+        grid-template-columns: 1fr;
+      }
+      .trat-full-card:nth-child(even) .trat-full-visual { order: 1; }
+      .trat-full-card:nth-child(even) .trat-full-text { order: 2; }
+      .trat-full-visual { height: 220px; }
+    }
+
+    @media (max-width: 768px) {
+      .trat-full-card { padding: 28px; gap: 28px; }
+      #cta-trat { padding: 70px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="logo">
+      <a href="index.html" class="logo-name">Dra. Mariana Alves</a>
+      <span class="logo-sub">Odontologia & Estética</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="tratamentos.html" class="active">Tratamentos</a>
+      <a href="contato.html">Contato</a>
+      <a href="https://wa.me/5554993978985" target="_blank" class="nav-cta"><i class="fab fa-whatsapp"></i> Agendar</a>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <span class="close-menu" onclick="toggleMenu()">✕</span>
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="sobre.html" onclick="toggleMenu()">Sobre</a>
+    <a href="tratamentos.html" onclick="toggleMenu()">Tratamentos</a>
+    <a href="contato.html" onclick="toggleMenu()">Contato</a>
+    <a href="https://wa.me/5554993978985" target="_blank" onclick="toggleMenu()">Agendar</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-tag">Procedimentos</div>
+    <h1 class="page-hero-title">Nossos <span>Tratamentos</span></h1>
+    <p class="page-hero-desc">Soluções odontológicas completas, desde a prevenção até a estética avançada, com tecnologia moderna e cuidado personalizado.</p>
+  </div>
+
+  <section id="trat-grid" class="padded">
+    <div class="trat-full-grid">
+
+      <!-- 1. Limpeza -->
+      <div class="trat-full-card reveal">
+        <div class="trat-accent">01</div>
+        <div class="trat-full-visual">
+          <i class="fas fa-teeth-open"></i>
+          <span class="trat-full-badge">Prevenção</span>
+        </div>
+        <div class="trat-full-text">
+          <div class="trat-full-cat">Odontologia Preventiva</div>
+          <h2 class="trat-full-name">Limpeza e Profilaxia</h2>
+          <p class="trat-full-desc">A limpeza profissional é o procedimento mais importante para manter a saúde bucal em dia. Com equipamentos ultrassônicos modernos, removemos o tártaro (cálculo dental) e o biofilme bacteriano acumulados, que o escovamento diário não consegue eliminar completamente.</p>
+          <ul class="trat-benefits">
+            <li>Prevenção de cáries e doenças periodontais</li>
+            <li>Eliminação do hálito desagradável</li>
+            <li>Sorriso mais limpo e brilhante</li>
+            <li>Recomendado a cada 6 meses</li>
+          </ul>
+          <a href="https://wa.me/5554993978985" target="_blank" class="btn-whatsapp" style="width:fit-content; margin-top:8px;">
+            <i class="fab fa-whatsapp"></i> Agendar
+          </a>
+        </div>
+      </div>
+
+      <!-- 2. Clareamento -->
+      <div class="trat-full-card reveal">
+        <div class="trat-accent">02</div>
+        <div class="trat-full-text">
+          <div class="trat-full-cat">Estética Dental</div>
+          <h2 class="trat-full-name">Clareamento Dental</h2>
+          <p class="trat-full-desc">O clareamento dental é um dos procedimentos estéticos mais procurados. Utilizamos técnicas de última geração que proporcionam resultados de até 8 tons mais claros, de forma segura e sem danos ao esmalte dentário. Disponível em versão de consultório ou moldeiras individualizadas para uso em casa.</p>
+          <ul class="trat-benefits">
+            <li>Resultado visível desde a primeira sessão</li>
+            <li>Técnica segura, sem sensibilidade excessiva</li>
+            <li>Clareamento de consultório (1 sessão) ou caseiro</li>
+            <li>Gel clareador de alta concentração</li>
+          </ul>
+          <a href="https://wa.me/5554993978985" target="_blank" class="btn-whatsapp" style="width:fit-content; margin-top:8px;">
+            <i class="fab fa-whatsapp"></i> Agendar
+          </a>
+        </div>
+        <div class="trat-full-visual">
+          <i class="fas fa-magic"></i>
+          <span class="trat-full-badge">Estética</span>
+        </div>
+      </div>
+
+      <!-- 3. Ortodontia -->
+      <div class="trat-full-card reveal">
+        <div class="trat-accent">03</div>
+        <div class="trat-full-visual">
+          <i class="fas fa-smile"></i>
+          <span class="trat-full-badge">Alinhamento</span>
+        </div>
+        <div class="trat-full-text">
+          <div class="trat-full-cat">Ortodontia</div>
+          <h2 class="trat-full-name">Aparelhos Ortodônticos</h2>
+          <p class="trat-full-desc">O tratamento ortodôntico corrige o alinhamento dos dentes e a mordida, melhorando tanto a estética quanto a função mastigatória. Oferecemos diversas opções de aparelhos, desde o convencional até os alinhadores transparentes (invisíveis), adaptando o tratamento ao seu estilo de vida.</p>
+          <ul class="trat-benefits">
+            <li>Aparelho metálico convencional</li>
+            <li>Aparelho estético (cerâmico ou safira)</li>
+            <li>Alinhadores transparentes</li>
+            <li>Contenção pós-tratamento</li>
+          </ul>
+          <a href="https://wa.me/5554993978985" target="_blank" class="btn-whatsapp" style="width:fit-content; margin-top:8px;">
+            <i class="fab fa-whatsapp"></i> Agendar
+          </a>
+        </div>
+      </div>
+
+      <!-- 4. Lentes -->
+      <div class="trat-full-card reveal">
+        <div class="trat-accent">04</div>
+        <div class="trat-full-text">
+          <div class="trat-full-cat">Estética Avançada</div>
+          <h2 class="trat-full-name">Lentes de Contato Dental</h2>
+          <p class="trat-full-desc">As lentes de contato dentais (ou facetas de porcelana) são lâminas extremamente finas aplicadas sobre a superfície dos dentes para corrigir imperfeições de cor, forma e tamanho. O resultado é um sorriso absolutamente natural, harmonioso e duradouro, com mínimo desgaste dos dentes naturais.</p>
+          <ul class="trat-benefits">
+            <li>Porcelana feldspática ultrafina (0,3 mm)</li>
+            <li>Correção de cor, forma e posição</li>
+            <li>Durabilidade de 10 a 15 anos</li>
+            <li>Mínimo ou nenhum desgaste do dente</li>
+          </ul>
+          <a href="https://wa.me/5554993978985" target="_blank" class="btn-whatsapp" style="width:fit-content; margin-top:8px;">
+            <i class="fab fa-whatsapp"></i> Agendar
+          </a>
+        </div>
+        <div class="trat-full-visual">
+          <i class="fas fa-star"></i>
+          <span class="trat-full-badge">Premium</span>
+        </div>
+      </div>
+
+      <!-- 5. Implantes -->
+      <div class="trat-full-card reveal">
+        <div class="trat-accent">05</div>
+        <div class="trat-full-visual">
+          <i class="fas fa-tooth"></i>
+          <span class="trat-full-badge">Reabilitação</span>
+        </div>
+        <div class="trat-full-text">
+          <div class="trat-full-cat">Implantodontia</div>
+          <h2 class="trat-full-name">Implantes Dentários</h2>
+          <p class="trat-full-desc">O implante dentário é a solução mais eficaz e definitiva para a reposição de dentes perdidos. Composto por uma raiz artificial de titânio que se integra ao osso, oferece estabilidade, estética e função similares ao dente natural. Com planejamento cirúrgico criterioso, o procedimento é seguro e previsível.</p>
+          <ul class="trat-benefits">
+            <li>Implantes de titânio grau cirúrgico</li>
+            <li>Planejamento digital e guia cirúrgico</li>
+            <li>Alta taxa de sucesso (acima de 97%)</li>
+            <li>Carga imediata quando indicado</li>
+          </ul>
+          <a href="https://wa.me/5554993978985" target="_blank" class="btn-whatsapp" style="width:fit-content; margin-top:8px;">
+            <i class="fab fa-whatsapp"></i> Agendar
+          </a>
+        </div>
+      </div>
+
+      <!-- 6. Restaurações -->
+      <div class="trat-full-card reveal">
+        <div class="trat-accent">06</div>
+        <div class="trat-full-text">
+          <div class="trat-full-cat">Dentística</div>
+          <h2 class="trat-full-name">Restaurações Estéticas</h2>
+          <p class="trat-full-desc">As restaurações em resina composta de última geração permitem reconstruir dentes com cárie, fraturados ou com desgaste de forma completamente estética. Através da técnica de estratificação, mimetizamos a cor, transparência e textura do dente natural, tornando a restauração praticamente imperceptível.</p>
+          <ul class="trat-benefits">
+            <li>Resina composta fotopolimerizável premium</li>
+            <li>Técnica de estratificação natural</li>
+            <li>Resultado imperceptível ao olho nu</li>
+            <li>Acabamento e polimento de alta precisão</li>
+          </ul>
+          <a href="https://wa.me/5554993978985" target="_blank" class="btn-whatsapp" style="width:fit-content; margin-top:8px;">
+            <i class="fab fa-whatsapp"></i> Agendar
+          </a>
+        </div>
+        <div class="trat-full-visual">
+          <i class="fas fa-fill-drip"></i>
+          <span class="trat-full-badge">Dentística</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta-trat">
+    <div class="section-tag reveal">Dúvidas?</div>
+    <h2 class="section-title reveal">Agende uma <span>avaliação gratuita</span></h2>
+    <p class="cta-trat-desc reveal">Nossa consulta inicial é completa e sem compromisso. Avaliamos sua saúde bucal e indicamos o melhor tratamento para você.</p>
+    <div class="cta-trat-btns reveal">
+      <a href="https://wa.me/5554993978985" target="_blank" class="btn-whatsapp" style="font-size:1rem;padding:17px 34px;">
+        <i class="fab fa-whatsapp"></i> Falar pelo WhatsApp
+      </a>
+      <a href="contato.html" class="btn-outline" style="color:white;border-color:rgba(255,255,255,0.35);font-size:1rem;padding:17px 34px;">
+        Formulário de contato
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><a href="index.html" class="logo-name">Dra. Mariana Alves</a><span class="logo-sub">Odontologia & Estética</span></div>
+        <p>Cuidando do seu sorriso com excelência, tecnologia e atenção humanizada em Passo Fundo – RS.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="https://wa.me/5554993978985" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="index.html">Home</a><a href="sobre.html">Sobre</a><a href="tratamentos.html">Tratamentos</a><a href="contato.html">Contato</a>
+      </div>
+      <div class="footer-col">
+        <h4>Tratamentos</h4>
+        <a href="tratamentos.html">Limpeza e Profilaxia</a><a href="tratamentos.html">Clareamento</a><a href="tratamentos.html">Ortodontia</a><a href="tratamentos.html">Implantes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5554993978985">(54) 9937-8985</a>
+        <a href="mailto:contato@dramarianalves.com">contato@dramarianalves.com</a>
+        <a href="contato.html">Rua das Flores, 123 — Centro<br>Passo Fundo — RS</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Dra. Mariana Alves. Todos os direitos reservados.</span>
+      <span>CRO-RS • Odontologia & Estética Dental</span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5554993978985" target="_blank" class="wa-float"><i class="fab fa-whatsapp"></i><span class="wa-float-tooltip">Agendar consulta</span></a>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+    const revEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    revEls.forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>

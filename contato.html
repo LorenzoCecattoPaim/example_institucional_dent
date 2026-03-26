@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato | Dra. Mariana Alves</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ===== CONTATO PAGE ===== */
+    #contato-main {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    /* ===== INFO SIDE ===== */
+    .contato-info { display: flex; flex-direction: column; gap: 28px; }
+
+    .info-card {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--cream);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .info-card:hover { transform: translateX(4px); box-shadow: var(--shadow-soft); }
+
+    .info-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--aqua-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sage-dark);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .info-content { display: flex; flex-direction: column; gap: 4px; }
+
+    .info-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .info-value {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .info-value a {
+      color: var(--sage-dark);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .info-value a:hover { color: var(--navy); }
+
+    .horario-table {
+      width: 100%;
+      font-size: 0.87rem;
+      border-collapse: collapse;
+    }
+
+    .horario-table td {
+      padding: 6px 0;
+      color: var(--text-mid);
+    }
+
+    .horario-table td:last-child {
+      text-align: right;
+      color: var(--sage-dark);
+      font-weight: 500;
+    }
+
+    .horario-table tr:not(:last-child) td {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wa-big {
+      background: #25D366;
+      color: white;
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 8px 24px rgba(37,211,102,0.25);
+    }
+
+    .wa-big:hover { background: #1EB857; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(37,211,102,0.35); }
+
+    .wa-big-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .wa-big-content { display: flex; flex-direction: column; gap: 2px; }
+    .wa-big-title { font-weight: 600; font-size: 1rem; }
+    .wa-big-sub { font-size: 0.8rem; opacity: 0.8; }
+
+    /* ===== FORM SIDE ===== */
+    .contato-form-wrap {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: 0.87rem;
+      color: var(--text-mid);
+      margin-bottom: 32px;
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--cream);
+      transition: var(--transition);
+      outline: none;
+      resize: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--sage);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(139,175,155,0.15);
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--text-light); }
+
+    .form-submit {
+      background: var(--navy);
+      color: white;
+      border: none;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(44,74,90,0.22);
+    }
+
+    .form-submit:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(44,74,90,0.3);
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background: var(--aqua-light);
+      border-radius: var(--radius-sm);
+      color: var(--sage-dark);
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    /* ===== MAP ===== */
+    #mapa { background: var(--cream); }
+
+    .mapa-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-mid);
+      height: 420px;
+      margin-top: 48px;
+    }
+
+    .mapa-wrap iframe { width: 100%; height: 100%; border: none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      #contato-main { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .contato-form-wrap { padding: 24px; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="logo">
+      <a href="index.html" class="logo-name">Dra. Mariana Alves</a>
+      <span class="logo-sub">Odontologia & Estética</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="tratamentos.html">Tratamentos</a>
+      <a href="contato.html" class="active">Contato</a>
+      <a href="https://wa.me/5554993978985" target="_blank" class="nav-cta"><i class="fab fa-whatsapp"></i> Agendar</a>
+    </nav>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <span class="close-menu" onclick="toggleMenu()">✕</span>
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="sobre.html" onclick="toggleMenu()">Sobre</a>
+    <a href="tratamentos.html" onclick="toggleMenu()">Tratamentos</a>
+    <a href="contato.html" onclick="toggleMenu()">Contato</a>
+    <a href="https://wa.me/5554993978985" target="_blank" onclick="toggleMenu()">Agendar</a>
+  </div>
+
+  <div class="page-hero">
+    <div class="page-hero-tag">Fale conosco</div>
+    <h1 class="page-hero-title">Entre em <span>Contato</span></h1>
+    <p class="page-hero-desc">Agende sua consulta pelo WhatsApp, preencha nosso formulário ou venha nos visitar em Passo Fundo.</p>
+  </div>
+
+  <!-- CONTATO MAIN -->
+  <section id="contato-main" class="padded">
+
+    <!-- Lado esquerdo: informações -->
+    <div class="contato-info reveal">
+      <div>
+        <div class="section-tag">Informações</div>
+        <h2 class="section-title">Como nos <span>encontrar</span></h2>
+      </div>
+
+      <a href="https://wa.me/5554993978985" target="_blank" class="wa-big">
+        <div class="wa-big-icon"><i class="fab fa-whatsapp"></i></div>
+        <div class="wa-big-content">
+          <span class="wa-big-title">Agendar pelo WhatsApp</span>
+          <span class="wa-big-sub">(54) 9937-8985 — Resposta rápida</span>
+        </div>
+        <i class="fas fa-arrow-right" style="margin-left:auto;opacity:0.7;font-size:0.9rem;"></i>
+      </a>
+
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+        <div class="info-content">
+          <span class="info-label">Endereço</span>
+          <span class="info-value">Rua das Flores, 123 — Centro<br>Passo Fundo — RS, CEP 99010-000</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+        <div class="info-content">
+          <span class="info-label">E-mail</span>
+          <span class="info-value"><a href="mailto:contato@dramarianalves.com">contato@dramarianalves.com</a></span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon"><i class="fas fa-clock"></i></div>
+        <div class="info-content">
+          <span class="info-label">Horários</span>
+          <span class="info-value">
+            <table class="horario-table">
+              <tr><td>Segunda a Sexta</td><td>8h às 18h</td></tr>
+              <tr><td>Sábado</td><td>8h às 12h</td></tr>
+              <tr><td>Domingo</td><td>Fechado</td></tr>
+            </table>
+          </span>
+        </div>
+      </div>
+
+      <div class="info-card" style="background: var(--navy); border-color: transparent;">
+        <div class="info-icon" style="background: rgba(168,213,209,0.12); color: var(--aqua);">
+          <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="info-content">
+          <span class="info-label" style="color: rgba(255,255,255,0.5);">Consulta inicial</span>
+          <span class="info-value" style="color: white;">Avaliação completa gratuita e sem compromisso. Venha nos conhecer!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lado direito: formulário -->
+    <div class="contato-form-wrap reveal">
+      <div class="form-title">Envie uma mensagem</div>
+      <p class="form-sub">Preencha o formulário e retornaremos em até 24 horas.</p>
+
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+          </div>
+          <div class="form-group">
+            <label for="telefone">Telefone / WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(54) 9 9999-9999" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail *</label>
+          <input type="email" id="email" name="email" placeholder="seu@email.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="assunto">Assunto</label>
+          <select id="assunto" name="assunto">
+            <option value="">Selecione um assunto...</option>
+            <option>Agendamento de consulta</option>
+            <option>Limpeza e Profilaxia</option>
+            <option>Clareamento Dental</option>
+            <option>Ortodontia</option>
+            <option>Lentes de Contato Dental</option>
+            <option>Implantes Dentários</option>
+            <option>Restaurações</option>
+            <option>Outros</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="mensagem">Mensagem *</label>
+          <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva como podemos te ajudar..." required></textarea>
+        </div>
+
+        <button type="submit" class="form-submit">
+          <i class="fas fa-paper-plane"></i> Enviar mensagem
+        </button>
+
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle" style="font-size:1.3rem; margin-bottom:8px; display:block;"></i>
+          <strong>Mensagem enviada com sucesso!</strong><br>
+          Retornaremos em breve. Ou, se preferir, fale direto pelo WhatsApp.
+        </div>
+      </form>
+    </div>
+
+  </section>
+
+  <!-- MAPA -->
+  <section id="mapa" class="padded">
+    <div class="reveal">
+      <div class="section-tag">Localização</div>
+      <h2 class="section-title">Nossa <span>clínica</span></h2>
+      <p style="font-size:0.95rem;color:var(--text-mid);margin-top:8px;">Rua das Flores, 123 — Centro, Passo Fundo — RS</p>
+    </div>
+    <div class="mapa-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3557.4938098738!2d-52.40769492369775!3d-28.262571!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94e2c45d2b99cb13%3A0x5b9d46d7e7d31b0a!2sPasso%20Fundo%2C%20RS!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Localização da clínica">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo"><a href="index.html" class="logo-name">Dra. Mariana Alves</a><span class="logo-sub">Odontologia & Estética</span></div>
+        <p>Cuidando do seu sorriso com excelência, tecnologia e atenção humanizada em Passo Fundo – RS.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="https://wa.me/5554993978985" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="index.html">Home</a><a href="sobre.html">Sobre</a><a href="tratamentos.html">Tratamentos</a><a href="contato.html">Contato</a>
+      </div>
+      <div class="footer-col">
+        <h4>Tratamentos</h4>
+        <a href="tratamentos.html">Limpeza e Profilaxia</a><a href="tratamentos.html">Clareamento</a><a href="tratamentos.html">Ortodontia</a><a href="tratamentos.html">Implantes</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5554993978985">(54) 9937-8985</a>
+        <a href="mailto:contato@dramarianalves.com">contato@dramarianalves.com</a>
+        <a href="#">Rua das Flores, 123 — Centro<br>Passo Fundo — RS</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Dra. Mariana Alves. Todos os direitos reservados.</span>
+      <span>CRO-RS • Odontologia & Estética Dental</span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5554993978985" target="_blank" class="wa-float"><i class="fab fa-whatsapp"></i><span class="wa-float-tooltip">Agendar consulta</span></a>
+
+  <script>
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 40));
+    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+    const revEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+      });
+    }, { threshold: 0.1 });
+    revEls.forEach(el => obs.observe(el));
+
+    // Máscara de telefone
+    document.getElementById('telefone').addEventListener('input', function (e) {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length <= 11) {
+        v = v.replace(/^(\d{2})(\d)/, '($1) $2');
+        v = v.replace(/(\d{5})(\d{4})$/, '$1-$2');
+      }
+      e.target.value = v;
+    });
+
+    // Form submit simulation
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('formSuccess').style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar mensagem';
+        btn.disabled = false;
+        e.target.reset();
+
+        setTimeout(() => {
+          document.getElementById('formSuccess').style.display = 'none';
+        }, 6000);
+      }, 1500);
+    }
+  </script>
+</body>
+</html>
